@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>User Registration</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<script>
+    // Check if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+        const user = JSON.parse(localStorage.getItem('current_quiz_user'));
+
+        if (!user) {
+            alert('Please login to access user dashboard');
+            window.location.href = 'user-login.html';
+            return;
+        }
+
+        // Update welcome message
+        const welcomeElement = document.getElementById('welcome-message');
+        if (welcomeElement && user) {
+            welcomeElement.textContent = `Welcome, ${user.fullname.split(' ')[0]}!`;
+        }
+    });
+
+    function logout() {
+        if (confirm('Are you sure you want to logout?')) {
+            localStorage.removeItem('current_quiz_user');
+            window.location.href = 'index.html';
+        }
+    }
+</script>
+
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="logo.png" alt="Quiz Logo" class="logo">
+                <h1 class="header-title">User Registration</h1>
+            </div>
+            <div class="nav-in-header">
+                <a href="index.html">Home</a>
+                <a href="user-login.html">Login</a>
+                <a href="admin-login.html">Admin</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="card">
+            <h2>Create Account</h2>
+            <p>Join our quiz community</p>
+
+            <!-- Message Display -->
+            <div id="register-message" class="message-area"></div>
+
+            <!-- Registration Form -->
+            <div class="form-row">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" placeholder="Enter your full name">
+            </div>
+
+            <div class="form-row">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email">
+            </div>
+
+            <div class="form-row">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Choose a username">
+            </div>
+
+            <div class="form-row">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Create a password">
+                <small style="color: rgba(255,255,255,0.7); font-size: 0.9em;">Must be at least 6 characters</small>
+            </div>
+
+            <div class="form-row">
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" placeholder="Confirm your password">
+            </div>
+
+            <!-- Register Buttons -->
+            <button class="btn primary" id="registerButton">Register</button>
+            <button class="btn" onclick="goToLogin(event)">Already have an account? Login</button>
+            <button class="btn" onclick="goToHome(event)">Back to Home</button>
+        </div>
+    </main>
+
+    <script src="scripts/user-auth-simple.js"></script>
+</body>
+
+</html>

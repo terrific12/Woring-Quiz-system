@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard Demo</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Integrated Navigation and Header -->
+    <header class="site-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="logo.png" alt="Quiz Logo" class="logo">
+                <h1 class="header-title">Admin Dashboard</h1>
+            </div>
+
+            <div class="nav-in-header">
+                <a href="index.html">Back to Quiz</a>
+                <a href="admin-login.html" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <div class="admin-container">
+            <!-- Welcome Section -->
+            <div class="card glass-effect admin-welcome">
+                <h2>Welcome, Admin!</h2>
+                <p>Manage your quiz system from this dashboard</p>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="admin-grid">
+                <div class="card glass-effect stat-card">
+                    <h3>Total Questions</h3>
+                    <div class="stat-number">12</div>
+                    <p>Questions in database</p>
+                </div>
+
+                <div class="card glass-effect stat-card">
+                    <h3>Quizzes Taken</h3>
+                    <div class="stat-number">48</div>
+                    <p>Total attempts</p>
+                </div>
+
+                <div class="card glass-effect stat-card">
+                    <h3>Average Score</h3>
+                    <div class="stat-number">72%</div>
+                    <p>Overall performance</p>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card glass-effect">
+                <h2>Quick Actions</h2>
+                <div class="quick-actions">
+                    <button class="btn primary" onclick="alert('Add question feature would open here')">Add New Question</button>
+                    <button class="btn" onclick="alert('View all questions')">View All Questions</button>
+                    <button class="btn" onclick="alert('Open settings')">Quiz Settings</button>
+                </div>
+            </div>
+
+            <!-- Sample Questions List -->
+            <div class="card glass-effect">
+                <h2>Sample Questions</h2>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search questions... (demo)">
+                </div>
+
+                <div class="questions-list">
+                    <!-- Question 1 -->
+                    <div class="question-item">
+                        <div class="question-content">
+                            <div class="question-number">Q1</div>
+                            <div class="question-text">What is the capital of France?</div>
+                            <div class="question-options">
+                                <span class="option">1. London</span>
+                                <span class="option">2. Berlin</span>
+                                <span class="option correct">3. Paris</span>
+                                <span class="option">4. Madrid</span>
+                            </div>
+                        </div>
+                        <div class="question-actions">
+                            <button class="btn small warning" onclick="alert('Edit question')">Edit</button>
+                            <button class="btn small danger" onclick="alert('Delete question')">Delete</button>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="question-item">
+                        <div class="question-content">
+                            <div class="question-number">Q2</div>
+                            <div class="question-text">Which language runs in a web browser?</div>
+                            <div class="question-options">
+                                <span class="option">1. Java</span>
+                                <span class="option">2. C</span>
+                                <span class="option">3. Python</span>
+                                <span class="option correct">4. JavaScript</span>
+                            </div>
+                        </div>
+                        <div class="question-actions">
+                            <button class="btn small warning" onclick="alert('Edit question')">Edit</button>
+                            <button class="btn small danger" onclick="alert('Delete question')">Delete</button>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="question-item">
+                        <div class="question-content">
+                            <div class="question-number">Q3</div>
+                            <div class="question-text">What does CSS stand for?</div>
+                            <div class="question-options">
+                                <span class="option">1. Central Style Sheets</span>
+                                <span class="option correct">2. Cascading Style Sheets</span>
+                                <span class="option">3. Cascading Simple Sheets</span>
+                                <span class="option">4. Cars SUVs Sailboats</span>
+                            </div>
+                        </div>
+                        <div class="question-actions">
+                            <button class="btn small warning" onclick="alert('Edit question')">Edit</button>
+                            <button class="btn small danger" onclick="alert('Delete question')">Delete</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bulk-actions">
+                    <button class="btn danger" onclick="alert('Delete all questions')">Delete All Questions</button>
+                    <button class="btn" onclick="alert('Export questions')">Export Questions</button>
+                    <button class="btn" onclick="alert('Import questions')">Import Questions</button>
+                </div>
+            </div>
+
+            <!-- Settings Demo -->
+            <div class="card glass-effect">
+                <h2>Quiz Settings (Demo)</h2>
+
+                <div class="form-row">
+                    <label for="quiz-title-setting">Quiz Title</label>
+                    <input type="text" id="quiz-title-setting" value="General Knowledge Quiz" disabled>
+                </div>
+
+                <div class="form-row">
+                    <label for="quiz-time-setting">Time Limit (minutes)</label>
+                    <input type="number" id="quiz-time-setting" value="10" min="1" max="60" disabled>
+                </div>
+
+                <div class="form-row">
+                    <label for="passing-score-setting">Passing Score (%)</label>
+                    <input type="number" id="passing-score-setting" value="60" min="0" max="100" disabled>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn primary" onclick="alert('Settings would be saved')">Save Settings</button>
+                    <button class="btn" onclick="alert('Cancel changes')">Cancel</button>
+                </div>
+            </div>
+
+            <!-- Add Question Form Demo -->
+            <div class="card glass-effect">
+                <h2>Add Question (Demo)</h2>
+
+                <div class="form-row">
+                    <label for="new-question">Question Text</label>
+                    <textarea id="new-question" placeholder="Enter the question..." rows="3" disabled></textarea>
+                </div>
+
+                <div class="options-grid">
+                    <div class="form-row">
+                        <label for="new-option1">Option 1</label>
+                        <input type="text" id="new-option1" placeholder="First option" disabled>
+                    </div>
+                    <div class="form-row">
+                        <label for="new-option2">Option 2</label>
+                        <input type="text" id="new-option2" placeholder="Second option" disabled>
+                    </div>
+                    <div class="form-row">
+                        <label for="new-option3">Option 3</label>
+                        <input type="text" id="new-option3" placeholder="Third option" disabled>
+                    </div>
+                    <div class="form-row">
+                        <label for="new-option4">Option 4</label>
+                        <input type="text" id="new-option4" placeholder="Fourth option" disabled>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label for="correct-option">Correct Answer</label>
+                    <select id="correct-option" disabled>
+                        <option value="0">Option 1</option>
+                        <option value="1">Option 2</option>
+                        <option value="2">Option 3</option>
+                        <option value="3">Option 4</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn primary" onclick="alert('Question would be added')">Add Question</button>
+                    <button class="btn" onclick="alert('Form would be cleared')">Clear Form</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Demo Alert Script -->
+    <script>
+        // Simple demo script
+        document.addEventListener('DOMContentLoaded', function() {
+            // Make all buttons show alerts for demo
+            document.querySelectorAll('button').forEach(button => {
+                if (!button.hasAttribute('onclick')) {
+                    button.onclick = function() {
+                        alert('This is a demo feature. In the real app, this would perform the action.');
+                    };
+                }
+            });
+
+            // Make logout link work
+            document.querySelector('.logout-btn').onclick = function(e) {
+                e.preventDefault();
+                if (confirm('Are you sure you want to logout?')) {
+                    alert('In the real app, you would be logged out and redirected.');
+                    window.location.href = 'admin-login.html';
+                }
+            };
+        });
+    </script>
+</body>
+
+</html>

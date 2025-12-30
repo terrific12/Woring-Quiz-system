@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .quiz-form-section {
+            margin-bottom: 30px;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .form-actions .btn {
+            width: auto;
+            flex: 1;
+        }
+        
+        .no-questions {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 30px;
+            font-style: italic;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="logo.png" alt="Quiz Logo" class="logo">
+                <h1 class="header-title">Add New Quiz</h1>
+            </div>
+            <div class="nav-in-header">
+                <a href="admin-dashboard.html">Dashboard</a>
+                <a href="index.html">View Quiz</a>
+                <a href="#" class="btn danger">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="card">
+            <h2>Create New Quiz</h2>
+
+            <!-- Quiz Details -->
+            <div class="quiz-form-section">
+                <h3>Quiz Information</h3>
+                <div class="form-row">
+                    <label for="quiz-title">Quiz Title</label>
+                    <input type="text" id="quiz-title" placeholder="Enter quiz title">
+                </div>
+
+                <div class="form-row">
+                    <label for="quiz-description">Description</label>
+                    <textarea id="quiz-description" placeholder="Describe your quiz..." rows="3"></textarea>
+                </div>
+            </div>
+
+            <!-- Questions Section -->
+            <div class="quiz-form-section">
+                <h3>Add Questions</h3>
+
+                <div class="no-questions">
+                    <p>No questions added yet</p>
+                    <p>Click "Add Question" to start</p>
+                </div>
+
+                <!-- Question Form -->
+                <div class="form-row">
+                    <label for="question-text">Question</label>
+                    <textarea id="question-text" placeholder="Enter question text..." rows="2"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <label>Options</label>
+                    <input type="text" placeholder="Option 1">
+                    <input type="text" placeholder="Option 2" style="margin-top: 10px;">
+                    <input type="text" placeholder="Option 3" style="margin-top: 10px;">
+                    <input type="text" placeholder="Option 4" style="margin-top: 10px;">
+                </div>
+
+                <div class="form-row">
+                    <label>Correct Answer</label>
+                    <select>
+                        <option value="">Select correct option</option>
+                        <option value="1">Option 1</option>
+                        <option value="2">Option 2</option>
+                        <option value="3">Option 3</option>
+                        <option value="4">Option 4</option>
+                    </select>
+                </div>
+
+                <button class="btn" style="margin-top: 20px;">Add Question</button>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button class="btn primary">Save Quiz</button>
+                <a href="admin-dashboard.html" class="btn">Cancel</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="scripts/admin-login.js"></script>
+</body>
+
+</html>

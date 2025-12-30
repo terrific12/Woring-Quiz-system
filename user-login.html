@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>User Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="logo.png" alt="Quiz Logo" class="logo">
+                <h1 class="header-title">User Login</h1>
+            </div>
+            <div class="nav-in-header">
+                <a href="index.html">Home</a>
+                <a href="user-register.html">Register</a>
+                <a href="admin-login.html">Admin</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="card">
+            <h2>User Login</h2>
+            <p>Enter your credentials to access your account</p>
+
+            <!-- Message Display -->
+            <div id="login-message" class="message-area"></div>
+
+            <!-- Login Form -->
+            <div class="form-row">
+                <label for="login-username">Username or Email</label>
+                <input type="text" id="login-username" placeholder="Enter username or email">
+            </div>
+
+            <div class="form-row">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" placeholder="Enter password">
+            </div>
+
+            <!-- Login Buttons -->
+            <button class="btn primary" id="userLoginButton">Login</button>
+            <button class="btn" onclick="goToRegister(event)">Don't have an account? Register</button>
+            <button class="btn" onclick="goToHome(event)">Back to Home</button>
+        </div>
+    </main>
+
+    <script src="scripts/user-auth-simple.js"></script>
+</body>
+
+</html>

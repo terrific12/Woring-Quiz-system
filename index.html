@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .quiz-card h4 {
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .quiz-card p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 10px;
+        }
+        
+        .quiz-meta {
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9em;
+        }
+        
+        .quiz-tag {
+            background: rgba(102, 126, 234, 0.3);
+            color: #667eea;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+        
+        .btn.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn.danger {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="logo.png" alt="Quiz Logo" class="logo">
+                <h1 class="header-title">Online Quiz System</h1>
+            </div>
+            <div class="nav-in-header" id="navLinks">
+                <!-- Navigation will be updated by JavaScript -->
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="card">
+            <h2>Welcome to the Quiz System!</h2>
+            <p>Test your knowledge with our interactive quizzes</p>
+
+            <div id="user-status" style="margin: 20px 0; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                <p style="color: rgba(255,255,255,0.9);" id="status-message">
+                    Please login or register to take quizzes
+                </p>
+                <div id="user-actions" style="margin-top: 15px;">
+                    <button onclick="goToUserLogin()" class="btn primary" style="width: auto; margin-right: 10px;">User Login</button>
+                    <button onclick="goToRegister()" class="btn" style="width: auto;">Register</button>
+                </div>
+            </div>
+
+            <h3 style="color: white; margin-top: 30px;">Available Quizzes</h3>
+            <div id="quiz-list" style="margin-top: 20px;">
+                <div class="no-content" style="padding: 20px; color: rgba(255, 255, 255, 0.7);">
+                    <p>Loading quizzes...</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; text-align: center;">
+                <button onclick="createSampleData()" class="btn" style="width: auto; margin: 10px;">Load Sample Quizzes</button>
+                <button onclick="clearAllData()" class="btn danger" style="width: auto; margin: 10px;">Clear All Data</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ==================== QUIZ SYSTEM CORE ====================
+        const QUIZZES_KEY = 'quiz_system_quizzes';
+        const USERS_KEY = 'quiz_users';
+        const ADMINS_KEY = 'quiz_admins';
+        const CURRENT_USER_KEY = 'current_quiz_user';
+        const CURRENT_ADMIN_KEY = 'quiz_admin_user';
+        const RESULTS_KEY = 'quiz_results';
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initSystem();
+            updateNavigation();
+            loadQuizzes();
+        });
+
+        function initSystem() {
+            // Create default admin if none exists
+            if (!localStorage.getItem(ADMINS_KEY)) {
+                const defaultAdmin = {
+                    id: 'admin_1',
+                    username: 'admin',
+                    password: 'admin123',
+                    fullname: 'Administrator',
+                    role: 'admin',
+                    createdAt: new Date().toISOString()
+                };
+                localStorage.setItem(ADMINS_KEY, JSON.stringify([defaultAdmin]));
+            }
+
+            // Create default user if none exists
+            if (!localStorage.getItem(USERS_KEY)) {
+                const defaultUser = {
+                    id: 'user_1',
+                    fullname: 'Demo User',
+                    email: 'demo@example.com',
+                    username: 'demo',
+                    password: 'demo123',
+                    role: 'user',
+                    createdAt: new Date().toISOString()
+                };
+                localStorage.setItem(USERS_KEY, JSON.stringify([defaultUser]));
+            }
+
+            // Create sample quizzes if none exist
+            if (!localStorage.getItem(QUIZZES_KEY)) {
+                createSampleQuizzes();
+            }
+        }
+
+        function createSampleQuizzes() {
+            const sampleQuizzes = [{
+                id: 'quiz_1',
+                title: 'General Knowledge',
+                description: 'Test your general knowledge with basic questions',
+                category: 'General',
+                questions: [{
+                    id: 'q1',
+                    text: 'What is the capital of France?',
+                    options: ['London', 'Berlin', 'Paris', 'Madrid'],
+                    correctAnswer: 2
+                }, {
+                    id: 'q2',
+                    text: 'Which planet is known as the Red Planet?',
+                    options: ['Venus', 'Mars', 'Jupiter', 'Saturn'],
+                    correctAnswer: 1
+                }, {
+                    id: 'q3',
+                    text: 'What is 2 + 2?',
+                    options: ['3', '4', '5', '6'],
+                    correctAnswer: 1
+                }],
+                createdAt: new Date().toISOString()
+            }, {
+                id: 'quiz_2',
+                title: 'Science Basics',
+                description: 'Basic science questions for beginners',
+                category: 'Science',
+                questions: [{
+                    id: 'q1',
+                    text: 'What is H2O?',
+                    options: ['Oxygen', 'Hydrogen', 'Water', 'Carbon Dioxide'],
+                    correctAnswer: 2
+                }, {
+                    id: 'q2',
+                    text: 'Which organ pumps blood in the human body?',
+                    options: ['Lungs', 'Liver', 'Heart', 'Brain'],
+                    correctAnswer: 2
+                }],
+                createdAt: new Date().toISOString()
+            }];
+
+            localStorage.setItem(QUIZZES_KEY, JSON.stringify(sampleQuizzes));
+        }
+
+        function loadQuizzes() {
+            const quizzes = JSON.parse(localStorage.getItem(QUIZZES_KEY) || '[]');
+            const quizList = document.getElementById('quiz-list');
+
+            if (quizzes.length === 0) {
+                quizList.innerHTML = `
+                    <div class="no-content" style="padding: 20px; color: rgba(255, 255, 255, 0.7);">
+                        <p>No quizzes available yet</p>
+                        <p>Login as admin to create quizzes or click "Load Sample Quizzes"</p>
+                    </div>
+                `;
+                return;
+            }
+
+            quizList.innerHTML = quizzes.map(quiz => `
+                <div class="quiz-card" onclick="takeQuiz('${quiz.id}')">
+                    <h4>${quiz.title}</h4>
+                    <p>${quiz.description}</p>
+                    <div class="quiz-meta">
+                        <span>📝 ${quiz.questions.length} questions</span>
+                        <span>📚 ${quiz.category}</span>
+                    </div>
+                    <span class="quiz-tag">Take Quiz →</span>
+                </div>
+            `).join('');
+        }
+
+        function takeQuiz(quizId) {
+            const user = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
+
+            if (!user) {
+                alert('Please login as user to take quizzes');
+                goToUserLogin();
+                return;
+            }
+
+            localStorage.setItem('current_quiz', quizId);
+            window.location.href = 'quiz-taking.html';
+        }
+
+        function updateNavigation() {
+            const user = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
+            const admin = JSON.parse(localStorage.getItem(CURRENT_ADMIN_KEY));
+            const navLinks = document.getElementById('navLinks');
+
+            if (admin) {
+                // Admin is logged in
+                navLinks.innerHTML = `
+                    <a href="admin-dashboard.html">Admin Dashboard</a>
+                    <a href="#" onclick="logoutAdmin()" class="btn danger">Logout</a>
+                `;
+
+                document.getElementById('status-message').textContent = `Welcome Admin, ${admin.username}!`;
+                document.getElementById('user-actions').innerHTML = `
+                    <button onclick="goToAdminDashboard()" class="btn primary">Admin Dashboard</button>
+                    <button onclick="logoutAdmin()" class="btn">Logout</button>
+                `;
+            } else if (user) {
+                // User is logged in
+                navLinks.innerHTML = `
+                    <a href="user-dashboard.html">Dashboard</a>
+                    <a href="quiz-list.html">Take Quiz</a>
+                    <a href="#" onclick="logoutUser()" class="btn danger">Logout</a>
+                `;
+
+                document.getElementById('status-message').textContent = `Welcome back, ${user.fullname.split(' ')[0]}!`;
+                document.getElementById('user-actions').innerHTML = `
+                    <button onclick="goToUserDashboard()" class="btn primary">Dashboard</button>
+                    <button onclick="goToQuizList()" class="btn">Take Quiz</button>
+                `;
+            } else {
+                // No one is logged in
+                navLinks.innerHTML = `
+                    <a href="user-login.html">User Login</a>
+                    <a href="user-register.html">Register</a>
+                    <a href="admin-login.html">Admin Login</a>
+                `;
+            }
+        }
+
+        // ==================== NAVIGATION FUNCTIONS ====================
+        function goToUserLogin() {
+            window.location.href = 'user-login.html';
+        }
+
+        function goToAdminLogin() {
+            window.location.href = 'admin-login.html';
+        }
+
+        function goToRegister() {
+            window.location.href = 'user-register.html';
+        }
+
+        function goToUserDashboard() {
+            window.location.href = 'user-dashboard.html';
+        }
+
+        function goToAdminDashboard() {
+            window.location.href = 'admin-dashboard.html';
+        }
+
+        function goToQuizList() {
+            window.location.href = 'quiz-list.html';
+        }
+
+        function logoutUser() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem(CURRENT_USER_KEY);
+                updateNavigation();
+                location.reload();
+            }
+        }
+
+        function logoutAdmin() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem(CURRENT_ADMIN_KEY);
+                updateNavigation();
+                location.reload();
+            }
+        }
+
+        function createSampleData() {
+            createSampleQuizzes();
+            loadQuizzes();
+            alert('Sample quizzes loaded!');
+        }
+
+        function clearAllData() {
+            if (confirm('WARNING: This will delete ALL data including quizzes, users, and results. Continue?')) {
+                localStorage.clear();
+                alert('All data cleared. Refreshing page...');
+                location.reload();
+            }
+        }
+
+        // Make functions available globally
+        window.takeQuiz = takeQuiz;
+        window.goToUserLogin = goToUserLogin;
+        window.goToAdminLogin = goToAdminLogin;
+        window.goToRegister = goToRegister;
+        window.goToUserDashboard = goToUserDashboard;
+        window.goToAdminDashboard = goToAdminDashboard;
+        window.goToQuizList = goToQuizList;
+        window.logoutUser = logoutUser;
+        window.logoutAdmin = logoutAdmin;
+        window.createSampleData = createSampleData;
+        window.clearAllData = clearAllData;
+    </script>
+</body>
+
+</html>

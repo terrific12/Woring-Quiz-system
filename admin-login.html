@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="logo.png" alt="Quiz Logo" class="logo">
+                <h1 class="header-title">Admin Login</h1>
+            </div>
+            <div class="nav-in-header">
+                <a href="index.html">Back to Quiz</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="card">
+            <h2>Admin Login</h2>
+            <p>Enter your credentials to access the admin panel</p>
+
+            <!-- Message Display -->
+            <div id="login-message" class="message-area"></div>
+
+            <!-- Login Form -->
+            <div class="form-row">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter username">
+            </div>
+
+            <div class="form-row">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter password">
+            </div>
+
+            <!-- Login Buttons -->
+            <button class="btn primary" id="loginButton">Login</button>
+            <button class="btn" onclick="goToHome(event)">Back to Home</button>
+        </div>
+    </main>
+
+    <script src="scripts/admin-auth-simple.js"></script>
+</body>
+
+</html>
